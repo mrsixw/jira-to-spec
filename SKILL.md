@@ -35,7 +35,8 @@ project, issue type, labels, components, priority, assignee, and whether the
 operation creates or updates an issue. Wait for explicit approval of that
 preview.
 
-Use dry-run or fixture transport until approval. The mutation boundary includes
+Live reads may use the configured transport before approval; keep every write
+on dry-run or fixture transport until approval. The mutation boundary includes
 create, update, transition, assign, comment, link, and parent changes. Descriptions and
 comments follow the user's standing rules for issue content and attribution.
 
