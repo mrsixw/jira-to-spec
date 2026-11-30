@@ -8,6 +8,9 @@ description: Turn an agreed conversation or feature request into a Jira-ready sp
 Produce a Jira-ready specification whose claims can be traced to agreed source
 material. Drafting and publishing are separate stages.
 
+Use `jira-access` to select and authenticate the Jira transport for every
+Jira read and write in this workflow.
+
 ## Build the draft from evidence
 
 1. Read [the Jira project profile contract], then load the target project's
@@ -30,8 +33,7 @@ operation creates or updates an issue. Wait for explicit approval of that
 preview.
 
 Use dry-run or fixture transport until approval. The mutation boundary includes
-create, update, transition, assign, comment, link, and parent changes. Use
-`jira-access` to select and authenticate the Jira transport. Descriptions and
+create, update, transition, assign, comment, link, and parent changes. Descriptions and
 comments follow `agent-policy` → `references/issues.md` and
 `references/attribution.md`.
 
