@@ -8,15 +8,18 @@ description: Turn an agreed conversation or feature request into a Jira-ready sp
 Produce a Jira-ready specification whose claims can be traced to agreed source
 material. Drafting and publishing are separate stages.
 
-Use `jira-access` to select and authenticate the Jira transport for every
-Jira read and write in this workflow.
+For every Jira read and write in this workflow, use `jira-access` to select
+and authenticate the transport where it is installed; otherwise use the
+configured native Jira transport, with a configured CLI adapter as the
+fallback.
 
 ## Build the draft from evidence
 
 1. Read [the Jira project profile contract], then load the target project's
-   profile and confirm its contract version. For DISC the profile is the
-   `disc-jira` skill's `references/jira-profile-v1.md`. For any other project,
-   ask the user for its profile; without one, stay in draft mode.
+   profile and confirm its contract version. Take the profile the user names;
+   otherwise look for an installed skill that declares itself the profile
+   provider for the target project and load its profile. Only when neither
+   exists, ask the user for one and stay in draft mode.
 2. Read the existing issue, source documents, repository context, and related
    work. Separate source facts, user decisions, and working assumptions.
 3. Draft the problem, affected users, user-visible behaviour, solution boundary,
@@ -34,8 +37,7 @@ preview.
 
 Use dry-run or fixture transport until approval. The mutation boundary includes
 create, update, transition, assign, comment, link, and parent changes. Descriptions and
-comments follow `agent-policy` → `references/issues.md` and
-`references/attribution.md`.
+comments follow the user's standing rules for issue content and attribution.
 
 After publishing, read the issue back and report the key, URL, resulting
 metadata, and any mismatch or partial failure. If the profile, metadata,

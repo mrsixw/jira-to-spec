@@ -1,6 +1,6 @@
 # Jira Project Profile Contract v1
 
-The profile is supplied by the local Jira adapter. It must identify the target project, supported issue types, labels, components, priority rules, assignment policy, readiness states, parent and dependency-link rules, approval requirements, and the available transport.
+The profile is supplied by the user or by an installed skill that declares itself the target project's profile provider. It must identify the target project, supported issue types, labels, components, priority rules, assignment policy, readiness states, parent and dependency-link rules, approval requirements, and the available transport.
 
 The profile must declare `contract_version: 1`. If any required field is absent or contradictory, remain in dry-run mode and ask for clarification.
 
